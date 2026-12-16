@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Placeholder } from "@/components/Placeholder";
+import { WorkImage } from "@/components/WorkImage";
 import { works } from "@/lib/works";
 
-export const metadata: Metadata = { title: "Work" };
+export const metadata: Metadata = { title: "Obra" };
 
 export default function WorkIndex() {
   return (
     <main className="page">
-      <h1 className="sr-only">Work</h1>
+      <h1 className="sr-only">Obra</h1>
       <ul className="grid">
         {works.map((w) => (
           <li key={w.slug}>
             <Link href={`/work/${w.slug}`} className="grid-item">
-              <Placeholder work={w} className="grid-image" />
+              <WorkImage work={w} thumb className="grid-image" />
               <span className="caption">
                 <em>{w.title}</em>, {w.year}
               </span>

@@ -1,26 +1,24 @@
 import type { Metadata } from "next";
+import { EmailLink } from "@/components/EmailLink";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = { title: "Contacto" };
 
 export default function Contact() {
   return (
     <main className="page text">
-      <h1>Contact</h1>
+      <h1>Contacto</h1>
       <p className="lead">
-        <a className="link" href={`mailto:${site.email}`}>
-          {site.email}
-        </a>
+        <EmailLink className="link" />
       </p>
       <dl className="contact">
-        <dt>Studio</dt>
-        <dd>{site.studio}</dd>
-        <dt>Instagram</dt>
-        <dd>{site.instagram}</dd>
-        <dt>Representation</dt>
-        <dd>Gallery Name, City [placeholder]</dd>
+        <dt>Artista</dt>
+        <dd>
+          {site.artistName}. {site.role}
+        </dd>
+        <dt>Ubicación</dt>
+        <dd>{site.location}</dd>
       </dl>
-      <p className="note">All contact details on this page are placeholders.</p>
     </main>
   );
 }

@@ -3,3 +3,6 @@ node_modules
 next-env.d.ts
 *.tsbuildinfo
 out
+
+# Artwork images are not published yet. Remove this line when the artist approves.
+public/works/
