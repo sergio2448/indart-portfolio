@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Placeholder } from "@/components/Placeholder";
+import { CuratorialQuote } from "@/components/CuratorialQuote";
+import { WorkImage } from "@/components/WorkImage";
+import { curatorial } from "@/lib/site";
 import { getWork, works } from "@/lib/works";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -27,24 +29,26 @@ export default async function WorkDetail({ params }: Props) {
   return (
     <main className="page detail">
       <figure className="detail-figure">
-        <Placeholder work={work} className="detail-image" />
+        <WorkImage work={work} eager className="detail-image" />
         <figcaption className="detail-caption">
           <h1>
             <em>{work.title}</em>, {work.year}
           </h1>
+          <p>{work.category}</p>
           <p>{work.medium}</p>
           <p>{work.dimensions}</p>
           <p>
             <Link href="/contact" className="link">
-              Enquire about this work
+              Consultar por esta obra
             </Link>
           </p>
         </figcaption>
       </figure>
-      <nav className="pager" aria-label="Works">
-        <Link href={`/work/${prev.slug}`}>← Previous</Link>
-        <Link href="/work">All works</Link>
-        <Link href={`/work/${next.slug}`}>Next →</Link>
+      {curatorial.workSlugs.includes(work.slug) && <CuratorialQuote className="detail-quote" />}
+      <nav className="pager" aria-label="Obras">
+        <Link href={`/work/${prev.slug}`}>← Anterior</Link>
+        <Link href="/work">Todas las obras</Link>
+        <Link href={`/work/${next.slug}`}>Siguiente →</Link>
       </nav>
     </main>
   );

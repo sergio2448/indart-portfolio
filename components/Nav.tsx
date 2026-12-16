@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 
 const links = [
-  { href: "/work", label: "Work" },
-  { href: "/biography", label: "Biography" },
-  { href: "/contact", label: "Contact" },
+  { href: "/work", label: "Obra" },
+  { href: "/biography", label: "Biografía" },
+  { href: "/contact", label: "Contacto" },
 ];
 
 export function Nav() {
@@ -17,7 +17,7 @@ export function Nav() {
       <Link href="/" className="header-name">
         {site.artistName}
       </Link>
-      <nav className="nav" aria-label="Main">
+      <nav className="nav" aria-label="Principal">
         {links.map((l) => (
           <Link key={l.href} href={l.href} aria-current={pathname.startsWith(l.href) ? "page" : undefined}>
             {l.label}
